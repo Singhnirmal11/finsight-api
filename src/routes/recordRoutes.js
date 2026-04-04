@@ -9,12 +9,24 @@ const {
   deleteRecord
 } = require("../controllers/recordController");
 
+const validate = require("../middleware/validateMiddleware");
+const {
+  createRecordValidator,
+  updateRecordValidator
+} = require("../validators/recordValidator");
+
 const authMiddleware = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
 
 
-router.post("/", authMiddleware, authorizeRoles("admin"), createRecord);
-
+router.post(
+  "/",
+  authMiddleware,
+  authorizeRoles("admin"),
+  createRecordValidator,
+  validate,
+  createRecord
+);
 
 router.get("/", authMiddleware, authorizeRoles("admin", "analyst", "viewer"), getAllRecords);
 
@@ -22,8 +34,14 @@ router.get("/", authMiddleware, authorizeRoles("admin", "analyst", "viewer"), ge
 router.get("/:id", authMiddleware, authorizeRoles("admin", "analyst", "viewer"), getSingleRecord);
 
 
-router.put("/:id", authMiddleware, authorizeRoles("admin"), updateRecord);
-
+router.put(
+  "/:id",
+  authMiddleware,
+  authorizeRoles("admin"),
+  updateRecordValidator,
+  validate,
+  updateRecord
+);
 
 router.delete("/:id", authMiddleware, authorizeRoles("admin"), deleteRecord);
 
