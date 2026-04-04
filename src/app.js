@@ -5,6 +5,7 @@ const db = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const authMiddleware = require("./middleware/authMiddleware");
 const authorizeRoles = require("./middleware/roleMiddleware");
+const recordRoutes = require("./routes/recordRoutes");
 
 const app = express();
 
@@ -12,9 +13,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
-
-
 app.use("/api/auth", authRoutes);
+app.use("/api/records", recordRoutes);
+
 
 
 app.get("/", (req, res) => {
